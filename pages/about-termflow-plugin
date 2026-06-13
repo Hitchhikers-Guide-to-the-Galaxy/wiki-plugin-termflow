@@ -1,0 +1,108 @@
+{
+  "title": "About TermFlow Plugin",
+  "story": [
+    {
+      "type": "markdown",
+      "id": "4cb5a0e2eb4f09fe",
+      "text": "**TermFlow** registers the `termflow` item type — a generic workflow that gathers a page's steps, **locks** each one until its prerequisite is met, and runs them as a guarded step-through. It is the companion to the [[Terminal Plugin]]: Terminal supplies runnable steps and the shell that tests guards, TermFlow orders and gates them. Full design at [[TermFlow Plan]] on plugin.fedwiki.club."
+    },
+    {
+      "type": "markdown",
+      "id": "7b11289b973852bd",
+      "text": "## Repositories\n\n- GitHub — https://github.com/Hitchhikers-Guide-to-the-Galaxy/wiki-plugin-termflow\n- npm — https://www.npmjs.com/package/wiki-plugin-termflow"
+    },
+    {
+      "type": "markdown",
+      "id": "79efeebc03e9ad9e",
+      "text": "## The workflow item\n\nThe item's text **is** one runnable bash script — the single source of truth. A preamble holds a `# ── guards ──` block of bash functions; one block per step follows, keyed to the source item's id, with an optional guard:"
+    },
+    {
+      "type": "code",
+      "id": "0f566013cdd32847",
+      "text": "#!/usr/bin/env bash\n# wiki-workflow: Codex\n\n# ── guards ──\nhave_codex() { command -v codex >/dev/null 2>&1; }\n\n# ── step 7d0192ae… ──\nbrew install codex\n\n# ── step 9bc9a58f… needs: have_codex ──\nif have_codex; then\n  codex --version && which codex\nfi"
+    },
+    {
+      "type": "markdown",
+      "id": "ef57171e1bed81e8",
+      "text": "`needs: <fn>` names a guard function. A step is unlocked iff the function exits 0 — the *same* function gates the step in the page and guards it when the script is run standalone. `tty` marks an interactive step the step-through pauses for. Press **generate** to (re)build the script from the page's runnable items, **run workflow** to step through honouring guards, **copy** to take the script."
+    },
+    {
+      "type": "markdown",
+      "id": "4412450cf7233238",
+      "text": "## History & login\n\nRunning a workflow records each step in the **page journal** as a native wiki edit of its source item, carrying the run result — so the wiki's history slider can rewind through the run, and a reload re-renders each step's output. Because the journal only reaches disk for the logged-in page owner, **running is gated on being logged in**; otherwise the run button is disabled with a notice. (Executing commands needs no login — only recording history to the page does.)"
+    },
+    {
+      "type": "markdown",
+      "id": "dfa7fc48eedac282",
+      "text": "## Engine contract\n\nTermFlow is generic. It exposes registries on `window.workflow` that other plugins extend at load:\n\n- `evaluators[kind]` — guard tests; ships `shell` (a bash function, via the terminal service) and `done` (a prior step completed)\n- `runners[type]` — how to run a step of a given item type (Terminal registers `terminal`)\n- `scriptOf[type]` — extract a step's body for **generate**\n- `setLock`/`getLock` — lock dispatch, via a `workflow-lock` event each plugin renders its own way"
+    },
+    {
+      "type": "markdown",
+      "id": "16d16072663c2ddf",
+      "text": "## Requirements\n\nShell guards and terminal steps use the local-first pty service from [[Terminal Plugin]] (`service/terminal_service.py`, with the `/terminal/check` route) bound to `127.0.0.1`. Local-first only: the engine activates on `localhost`/`.localhost`/`.fish` hosts; elsewhere the item is display-only."
+    },
+    {
+      "type": "markdown",
+      "id": "985cf812e2cccc33",
+      "text": "## See\n\n- [[Terminal Plugin]] · [[TermFlow Plan]] · [[About Terminal Plugin]] · [[Shell Plugin]]"
+    }
+  ],
+  "plugin": "termflow",
+  "journal": [
+    {
+      "type": "create",
+      "item": {
+        "title": "About TermFlow Plugin",
+        "story": [
+          {
+            "type": "markdown",
+            "id": "4cb5a0e2eb4f09fe",
+            "text": "**TermFlow** registers the `termflow` item type — a generic workflow that gathers a page's steps, **locks** each one until its prerequisite is met, and runs them as a guarded step-through. It is the companion to the [[Terminal Plugin]]: Terminal supplies runnable steps and the shell that tests guards, TermFlow orders and gates them. Full design at [[TermFlow Plan]] on plugin.fedwiki.club."
+          },
+          {
+            "type": "markdown",
+            "id": "7b11289b973852bd",
+            "text": "## Repositories\n\n- GitHub — https://github.com/Hitchhikers-Guide-to-the-Galaxy/wiki-plugin-termflow\n- npm — https://www.npmjs.com/package/wiki-plugin-termflow"
+          },
+          {
+            "type": "markdown",
+            "id": "79efeebc03e9ad9e",
+            "text": "## The workflow item\n\nThe item's text **is** one runnable bash script — the single source of truth. A preamble holds a `# ── guards ──` block of bash functions; one block per step follows, keyed to the source item's id, with an optional guard:"
+          },
+          {
+            "type": "code",
+            "id": "0f566013cdd32847",
+            "text": "#!/usr/bin/env bash\n# wiki-workflow: Codex\n\n# ── guards ──\nhave_codex() { command -v codex >/dev/null 2>&1; }\n\n# ── step 7d0192ae… ──\nbrew install codex\n\n# ── step 9bc9a58f… needs: have_codex ──\nif have_codex; then\n  codex --version && which codex\nfi"
+          },
+          {
+            "type": "markdown",
+            "id": "ef57171e1bed81e8",
+            "text": "`needs: <fn>` names a guard function. A step is unlocked iff the function exits 0 — the *same* function gates the step in the page and guards it when the script is run standalone. `tty` marks an interactive step the step-through pauses for. Press **generate** to (re)build the script from the page's runnable items, **run workflow** to step through honouring guards, **copy** to take the script."
+          },
+          {
+            "type": "markdown",
+            "id": "4412450cf7233238",
+            "text": "## History & login\n\nRunning a workflow records each step in the **page journal** as a native wiki edit of its source item, carrying the run result — so the wiki's history slider can rewind through the run, and a reload re-renders each step's output. Because the journal only reaches disk for the logged-in page owner, **running is gated on being logged in**; otherwise the run button is disabled with a notice. (Executing commands needs no login — only recording history to the page does.)"
+          },
+          {
+            "type": "markdown",
+            "id": "dfa7fc48eedac282",
+            "text": "## Engine contract\n\nTermFlow is generic. It exposes registries on `window.workflow` that other plugins extend at load:\n\n- `evaluators[kind]` — guard tests; ships `shell` (a bash function, via the terminal service) and `done` (a prior step completed)\n- `runners[type]` — how to run a step of a given item type (Terminal registers `terminal`)\n- `scriptOf[type]` — extract a step's body for **generate**\n- `setLock`/`getLock` — lock dispatch, via a `workflow-lock` event each plugin renders its own way"
+          },
+          {
+            "type": "markdown",
+            "id": "16d16072663c2ddf",
+            "text": "## Requirements\n\nShell guards and terminal steps use the local-first pty service from [[Terminal Plugin]] (`service/terminal_service.py`, with the `/terminal/check` route) bound to `127.0.0.1`. Local-first only: the engine activates on `localhost`/`.localhost`/`.fish` hosts; elsewhere the item is display-only."
+          },
+          {
+            "type": "markdown",
+            "id": "985cf812e2cccc33",
+            "text": "## See\n\n- [[Terminal Plugin]] · [[TermFlow Plan]] · [[About Terminal Plugin]] · [[Shell Plugin]]"
+          }
+        ]
+      },
+      "date": 1781352795901,
+      "certificate": "from marvin"
+    }
+  ]
+}
