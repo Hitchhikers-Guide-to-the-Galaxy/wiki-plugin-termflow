@@ -27,12 +27,26 @@ export const isLocalHost = hostname =>
   hostname === '127.0.0.1' ||
   hostname === '::1' ||
   hostname === '[::1]' ||
-  hostname.endsWith('.localhost') ||
-  hostname.endsWith('.fish')
+  hostname.endsWith('.localhost')
+
+// Two contexts count as local. Either the wiki's own origin is local
+// (localhost / *.localhost), OR the page was served by the local mirror farm,
+// which sets window.isLocalMirror via the wiki-security-author client. The
+// mirror serves real public domain names, so the hostname can't reveal it.
+// Kept import-free (isMirror passed in) so node --test can run it.
+export const isLocalContext = (hostname, isMirror) =>
+  isLocalHost(hostname) || Boolean(isMirror)
 
 // Shell guards reach the terminal service; default and override mirror Terminal.
-export const serviceBase = item =>
-  (item.service || 'http://localhost:8000').replace(/\/$/, '')
+// Same default as wiki-plugin-terminal: reached by name through Caddy (hitchhiker
+// port policy — never a hardcoded port), scheme following the PAGE protocol so
+// an https mirror page doesn't make blocked mixed-content calls. Explicit
+// item.service (full URL) always wins.
+export const serviceBase = (item, protocol = 'http:') => {
+  if (item.service) return item.service.replace(/\/$/, '')
+  const scheme = protocol === 'https:' ? 'https' : 'http'
+  return `${scheme}://terminal.localhost`
+}
 
 export const workflowTitle = text =>
   (String(text || '').match(/#\s*wiki-workflow:\s*(.+)/) || [])[1]?.trim()

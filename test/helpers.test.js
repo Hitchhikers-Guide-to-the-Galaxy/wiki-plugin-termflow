@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  expand, isLocalHost, serviceBase, workflowTitle, guardKind,
+  expand, isLocalHost, isLocalContext, serviceBase, workflowTitle, guardKind,
   parseScript, generateScript, mergeSteps, guardProbe, defaultPreamble, editAction,
 } from '../src/client/helpers.js'
 
@@ -10,15 +10,24 @@ test('expand escapes html', () => {
 })
 
 test('isLocalHost recognises local origins, rejects servers', () => {
-  for (const h of ['localhost', '127.0.0.1', '::1', 'wiki.localhost', 'private.fish'])
+  for (const h of ['localhost', '127.0.0.1', '::1', 'wiki.localhost'])
     assert.equal(isLocalHost(h), true, h)
-  for (const h of ['plugin.fedwiki.club', 'example.com'])
+  // .fish is an ordinary public TLD — not local (superseded old spec)
+  for (const h of ['plugin.fedwiki.club', 'example.com', 'private.fish'])
     assert.equal(isLocalHost(h), false, h)
 })
 
-test('serviceBase defaults to localhost:8000 and trims trailing slash', () => {
-  assert.equal(serviceBase({}), 'http://localhost:8000')
-  assert.equal(serviceBase({ service: 'http://h:9000/' }), 'http://h:9000')
+test('isLocalContext: local hostname OR mirror flag opens live behaviour', () => {
+  assert.equal(isLocalContext('wiki.localhost', undefined), true)
+  assert.equal(isLocalContext('media.anarchive.earth', true), true)   // served by mirror
+  assert.equal(isLocalContext('media.anarchive.earth', undefined), false) // real live site
+})
+
+test('serviceBase follows page protocol, honours explicit service', () => {
+  assert.equal(serviceBase({}, 'http:'), 'http://terminal.localhost')
+  assert.equal(serviceBase({}, 'https:'), 'https://terminal.localhost')
+  assert.equal(serviceBase({}), 'http://terminal.localhost')
+  assert.equal(serviceBase({ service: 'http://h:9000/' }, 'https:'), 'http://h:9000')
 })
 
 test('workflowTitle reads the title comment', () => {

@@ -18,7 +18,7 @@
 // (prior steps completed) evaluators. wiki-plugin-terminal registers the
 // `terminal` runner + scriptOf and renders the locked state it is told about.
 
-import { expand, isLocalHost, serviceBase, workflowTitle, guardKind,
+import { expand, isLocalContext, serviceBase, workflowTitle, guardKind,
   parseScript, generateScript, mergeSteps, guardProbe, defaultPreamble, editAction } from './helpers.js'
 
 // ── shared namespace + built-in evaluators ───────────────────────────────────
@@ -296,13 +296,16 @@ const bindWorkflow = ($item, item, base) => {
 
 const bind = async ($item, item) => {
   $item.find('.tf-head, .tf-steps').on('dblclick', () => wiki.textEditor($item, item))
-  if (!isLocalHost(window.location.hostname)) return // display-only off localhost
+  // display-only off localhost — but the local mirror farm counts as local even
+  // though it serves public domain names (window.isLocalMirror, set by the
+  // wiki-security-author client).
+  if (!isLocalContext(window.location.hostname, window.isLocalMirror)) return
 
   const $box = $item.find('.termflow-item')
   if ($box.data('tf-bound')) return
   $box.data('tf-bound', true)
 
-  const base = serviceBase(item)
+  const base = serviceBase(item, window.location.protocol)
   if (!(await healthy(base))) {
     $item.find('.tf-status').text('terminal service unreachable — gating disabled')
     return

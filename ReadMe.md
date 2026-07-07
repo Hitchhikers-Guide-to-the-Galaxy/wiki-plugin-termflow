@@ -63,5 +63,9 @@ npm install
 npm run build      # runs tests, then bundles src/client → client/termflow.js
 ```
 
-Local-first only: the live engine activates on `localhost`/`.localhost`/`.fish`
-hosts where the terminal service is reachable; elsewhere the item is display-only.
+Local-first only: the live engine activates on `localhost`/`.localhost` hosts,
+or on a page served by the local mirror farm (the `wiki-security-author` client
+sets `window.isLocalMirror`), where the terminal service is reachable; elsewhere
+the item is display-only. On an https mirror page the service base follows the
+page protocol (`https://terminal.localhost` / `wss://`) to avoid mixed-content
+blocking.
