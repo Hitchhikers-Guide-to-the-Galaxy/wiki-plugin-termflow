@@ -1,4 +1,4 @@
-/* wiki-plugin-termflow - 0.2.0 - Tue, 07 Jul 2026 15:55:53 GMT */
+/* wiki-plugin-termflow - 0.2.1 - Tue, 07 Jul 2026 19:36:54 GMT */
 (()=>{var j=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"),K=t=>t==="localhost"||t==="127.0.0.1"||t==="::1"||t==="[::1]"||t.endsWith(".localhost"),B=(t,e)=>K(t)||!!e,A=(t,e="http:")=>t.service?t.service.replace(/\/$/,""):`${e==="https:"?"https":"http"}://terminal.localhost`,I=t=>(String(t||"").match(/#\s*wiki-workflow:\s*(.+)/)||[])[1]?.trim(),G=new Set(["done","page","status"]),C=t=>{let e=String(t||"").trim();if(!e)return{kind:"shell",expr:""};let[n,...r]=e.split(/\s+/);return G.has(n)?{kind:n,expr:r.join(" ")}:{kind:"shell",expr:e}},O=/^#.*?\bstep\s+([A-Za-z0-9_-]+)\b(.*)$/,U=/[─\s]+$/,P=t=>{let e=0,n=t.length;for(;e<n&&t[e].trim()==="";)e++;for(;n>e&&t[n-1].trim()==="";)n--;return t.slice(e,n)},Y=t=>{let e=P(t);if(e.length>=2&&/^if .+; then$/.test(e[0])){let n=-1;for(let r=e.length-1;r>0;r--)if(e[r].trim()==="fi"){n=r;break}if(n>0)return P(e.slice(1,n)).join(`
 `)}return e.join(`
 `)},S=t=>{let e=String(t||"").split(`

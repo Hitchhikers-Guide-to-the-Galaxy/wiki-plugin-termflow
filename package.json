@@ -1,6 +1,6 @@
 {
   "name": "wiki-plugin-termflow",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Federated Wiki plugin — generic workflow gating: guarded, ordered steps across a page; companion to wiki-plugin-terminal",
   "keywords": [
     "wiki",
@@ -26,6 +26,10 @@
     "type": "git",
     "url": "git+https://github.com/Hitchhikers-Guide-to-the-Galaxy/wiki-plugin-termflow.git"
   },
+  "bugs": {
+    "url": "https://github.com/Hitchhikers-Guide-to-the-Galaxy/wiki-plugin-termflow/issues"
+  },
+  "homepage": "https://github.com/Hitchhikers-Guide-to-the-Galaxy/wiki-plugin-termflow#readme",
   "engines": {
     "node": ">=18.x"
   },
