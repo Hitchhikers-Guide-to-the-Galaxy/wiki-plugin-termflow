@@ -1,6 +1,6 @@
 {
   "name": "wiki-plugin-termflow",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Federated Wiki plugin — generic workflow gating: guarded, ordered steps across a page; companion to wiki-plugin-terminal",
   "keywords": [
     "wiki",

@@ -43,6 +43,11 @@
     },
     {
       "type": "markdown",
+      "id": "b0a7e0c11aa5f102",
+      "text": "## Origin gate (0.3.0)\n\nTermFlow now activates on the **origin site of the page it lives on** — read from the federated page, not the browser's address bar — matching the terminal plugin. A workflow coordinator runs only on your own (local-origin) pages; a page federated in from elsewhere is display-only. See [[Terminal Trust]] for the full trust model."
+    },
+    {
+      "type": "markdown",
       "id": "985cf812e2cccc33",
       "text": "## See\n\n- [[Terminal Plugin]] · [[TermFlow Plan]] · [[About Terminal Plugin]] · [[Shell Plugin]]"
     }
@@ -93,6 +98,11 @@
             "type": "markdown",
             "id": "16d16072663c2ddf",
             "text": "## Requirements\n\nShell guards and terminal steps use the local-first pty service from [[Terminal Plugin]] (`service/terminal_service.py`, with the `/terminal/check` route) bound to `127.0.0.1`. Local-first only: the engine activates on `localhost`/`.localhost`/`.fish` hosts; elsewhere the item is display-only."
+          },
+          {
+            "type": "markdown",
+            "id": "b0a7e0c11aa5f102",
+            "text": "## Origin gate (0.3.0)\n\nTermFlow now activates on the **origin site of the page it lives on** — read from the federated page, not the browser's address bar — matching the terminal plugin. A workflow coordinator runs only on your own (local-origin) pages; a page federated in from elsewhere is display-only. See [[Terminal Trust]] for the full trust model."
           },
           {
             "type": "markdown",

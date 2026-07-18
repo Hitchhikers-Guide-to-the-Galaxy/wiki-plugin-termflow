@@ -296,10 +296,13 @@ const bindWorkflow = ($item, item, base) => {
 
 const bind = async ($item, item) => {
   $item.find('.tf-head, .tf-steps').on('dblclick', () => wiki.textEditor($item, item))
-  // display-only off localhost — but the local mirror farm counts as local even
-  // though it serves public domain names (window.isLocalMirror, set by the
-  // wiki-security-author client).
-  if (!isLocalContext(window.location.hostname, window.isLocalMirror)) return
+  // Gate on the ORIGIN of the page this workflow lives on, not the browser's
+  // address bar — a federated page carries its home site on the enclosing .page
+  // ($page data-site). The workflow coordinator only runs on the viewer's own
+  // (local) pages; a remote page is display-only. The local mirror farm counts
+  // as local even though it serves public domain names (window.isLocalMirror).
+  const originSite = $item.parents('.page').data('site') || window.location.hostname
+  if (!isLocalContext(originSite, window.isLocalMirror)) return
 
   const $box = $item.find('.termflow-item')
   if ($box.data('tf-bound')) return
